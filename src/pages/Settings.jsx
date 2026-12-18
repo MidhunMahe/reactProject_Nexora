@@ -1,0 +1,11 @@
+import { Moon, Sun, UserRound, ShieldCheck, Database } from "lucide-react";
+import { useApp } from "../context/AppContext";
+export default function Settings() {
+  const { user, theme, setTheme, issues, customers } = useApp();
+  return <div className="page-stack"><div className="page-heading"><div><div className="eyebrow">PREFERENCES & CONFIGURATION</div><h1>Settings</h1><p>Manage your workspace preferences and demo environment.</p></div></div>
+    <section className="panel settings-section"><div className="settings-icon"><UserRound/></div><div className="settings-copy"><h3>Account profile</h3><p>Current signed-in demo administrator.</p><div className="settings-value"><strong>{user?.name}</strong><span>{user?.email}</span></div></div></section>
+    <section className="panel settings-section"><div className="settings-icon"><Sun/></div><div className="settings-copy"><h3>Appearance</h3><p>Choose the theme used across the workspace.</p><div className="theme-options"><button className={theme === "dark" ? "theme-choice selected" : "theme-choice"} onClick={() => setTheme("dark")}><Moon size={17}/> Dark mode</button><button className={theme === "light" ? "theme-choice selected" : "theme-choice"} onClick={() => setTheme("light")}><Sun size={17}/> Light mode</button></div></div></section>
+    <section className="panel settings-section"><div className="settings-icon"><Database/></div><div className="settings-copy"><h3>Demo data storage</h3><p>This prototype stores changes in your browser using LocalStorage.</p><div className="settings-value"><strong>{issues.length} issue records · {customers.length} customer records</strong><span>Data is local to this browser and is not shared with a company server.</span></div></div></section>
+    <section className="panel settings-section"><div className="settings-icon"><ShieldCheck/></div><div className="settings-copy"><h3>Security note</h3><p>Demo authentication is for presentation only. Production use requires a secure backend, server-side authentication, authorization and validated APIs.</p></div></section>
+  </div>;
+}

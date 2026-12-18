@@ -1,0 +1,18 @@
+import { Download, TrendingUp } from "lucide-react";
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis, Pie, PieChart, Cell } from "recharts";
+import { useApp } from "../context/AppContext";
+import ChartCard from "../components/ChartCard";
+import { monthlyData, departmentData } from "../data/mockData";
+import { getAnalytics } from "../services/analyticsService";
+import { downloadCSV } from "../utils/calculations";
+const COLORS = ["#8b7cff", "#36c6a0", "#55a6ef", "#f3a85f"];
+export default function Analytics() {
+  const { issues } = useApp();
+  const stats = getAnalytics(issues);
+  return <div className="page-stack"><div className="page-heading"><div><div className="eyebrow">PERFORMANCE & REPORTING</div><h1>Analytics</h1><p>Explore operational trends and service performance.</p></div><button className="secondary-button" onClick={() => downloadCSV(issues, "nexora-analytics.csv")}><Download size={16}/> Export report</button></div>
+    <div className="stats-grid three"><div className="stat-card"><div className="stat-top"><span>Issue volume</span><TrendingUp size={18}/></div><div className="stat-value">{stats.total}</div><div className="stat-foot"><span>Records in this workspace</span></div></div><div className="stat-card"><div className="stat-top"><span>Resolution rate</span></div><div className="stat-value">{stats.resolutionRate}%</div><div className="stat-foot"><span>Resolved / total issues</span></div></div><div className="stat-card"><div className="stat-top"><span>Critical pending</span></div><div className="stat-value">{stats.critical}</div><div className="stat-foot"><span>Needs priority review</span></div></div></div>
+    <div className="dashboard-grid"><ChartCard title="Monthly issue trends" subtitle="Sample monthly activity"><div className="chart-area tall"><ResponsiveContainer width="100%" height="100%"><BarChart data={monthlyData}><CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--line)"/><XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: "var(--muted)" }}/><YAxis axisLine={false} tickLine={false} tick={{ fill: "var(--muted)" }}/><Tooltip contentStyle={{ background: "var(--panel)", border: "1px solid var(--line)", borderRadius: 12 }}/><Bar dataKey="opened" fill="#8b7cff" radius={[5,5,0,0]}/><Bar dataKey="resolved" fill="#36c6a0" radius={[5,5,0,0]}/></BarChart></ResponsiveContainer></div></ChartCard>
+      <ChartCard title="Department distribution" subtitle="Illustrative distribution"><div className="chart-area tall"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={stats.byDepartment.length ? stats.byDepartment : departmentData} dataKey="value" nameKey="name" innerRadius={62} outerRadius={95} paddingAngle={4}>{(stats.byDepartment.length ? stats.byDepartment : departmentData).map((entry, i) => <Cell key={entry.name} fill={COLORS[i % COLORS.length]}/>)}</Pie><Tooltip contentStyle={{ background: "var(--panel)", border: "1px solid var(--line)", borderRadius: 12 }}/></PieChart></ResponsiveContainer></div><div className="pie-legend">{(stats.byDepartment.length ? stats.byDepartment : departmentData).map((x,i) => <span key={x.name}><i style={{ background: COLORS[i % COLORS.length] }}/>{x.name}</span>)}</div></ChartCard>
+    </div><p className="dashboard-footnote">Monthly trend data is illustrative; current issue totals are calculated from your local demo records.</p>
+  </div>;
+}
