@@ -22,7 +22,7 @@ export function AppProvider({ children }) {
   useEffect(() => { localStorage.setItem("nexora_customers", JSON.stringify(customers)); }, [customers]);
 
   const login = (email) => {
-    const nextUser = { name: "Alex Morgan", email };
+    const nextUser = { name: "Midhun M", email };
     setUser(nextUser);
     localStorage.setItem("nexora_user", JSON.stringify(nextUser));
   };

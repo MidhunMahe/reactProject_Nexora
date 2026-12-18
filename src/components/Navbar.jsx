@@ -10,7 +10,7 @@ export default function Navbar() {
       <label className="top-search"><Search size={16}/><input placeholder="Search workspace..." onKeyDown={e => { if (e.key === "Enter") navigate("/issues"); }}/><kbd>⌘ K</kbd></label>
       <button className="icon-button" title="Toggle theme" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>{theme === "dark" ? <Sun size={18}/> : <Moon size={18}/>}</button>
       <button className="icon-button notification-button" title="Notifications" onClick={() => navigate("/insights")}><Bell size={18}/>{notifications > 0 && <i/>}</button>
-      <div className="user-menu"><div className="avatar">AM</div><div className="user-copy"><strong>{user?.name || "Alex Morgan"}</strong><small>Administrator</small></div><ChevronDown size={15}/><button className="logout-button" title="Log out" onClick={() => { logout(); navigate("/login"); }}><LogOut size={16}/></button></div>
+      <div className="user-menu"><div className="avatar">M</div><div className="user-copy"><strong>{user?.name || "Midhun M"}</strong><small>Administrator</small></div><ChevronDown size={15}/><button className="logout-button" title="Log out" onClick={() => { logout(); navigate("/login"); }}><LogOut size={16}/></button></div>
     </div>
   </header>;
 }
